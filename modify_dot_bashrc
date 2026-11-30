@@ -1,0 +1,43 @@
+#!/bin/bash
+# chezmoi modify_ script: stdin is the current ~/.bashrc, stdout replaces it.
+# Owns only the fish handoff block, leaving the distro's .bashrc and whatever
+# installers append to it intact. The block must stay last (its `return`s and
+# `exec` end .bashrc), so each apply drops it from wherever it is and appends
+# the current version. A block written before the end marker existed ends at
+# its `exec fish` line.
+
+set -euo pipefail
+
+begin='# chezmoi: interactive fish handoff'
+end='# chezmoi: end interactive fish handoff'
+legacy_end='command -v fish >/dev/null && exec fish'
+
+# $(...) drops trailing newlines, so the blank line before the block does not
+# pile up across applies.
+content=$(awk -v begin="$begin" -v end="$end" -v legacy_end="$legacy_end" '
+  $0 == begin { skip = 1; next }
+  skip && ($0 == end || $0 == legacy_end) { skip = 0; next }
+  !skip { print }
+')
+
+[ -n "$content" ] && printf '%s\n\n' "$content"
+
+cat <<'EOF'
+# chezmoi: interactive fish handoff
+# The login shell stays bash so that commands run over ssh get a POSIX shell
+# (scp, rsync, git over ssh, the VS Code Remote-SSH server bootstrap).
+# Interactive shells become fish here, except:
+#   - bash without 'i' in $-: scripts and commands run over ssh;
+#   - bash -ic 'cmd' (BASH_EXECUTION_STRING is set): login-environment probes
+#     such as VS Code's and tern's need their command to run;
+#   - bash started from fish, so typing `bash` gives a bash.
+# SHELL names fish so that programs starting the user's shell (tmux, editors'
+# :shell) start fish directly.
+case $- in *i*) ;; *) return ;; esac
+[ -n "${BASH_EXECUTION_STRING-}" ] && return
+[ "$(ps -o comm= -p "$PPID" 2>/dev/null)" = fish ] && return
+fish_path=$(command -v fish) || return
+export SHELL=$fish_path
+exec "$fish_path"
+# chezmoi: end interactive fish handoff
+EOF
