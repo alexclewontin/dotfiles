@@ -1,3 +1,5 @@
+set -g fish_greeting
+
 if set -q CLAUDECODE; or set -q GITHUB_COPILOT_VSCODE
     set -gx AGENT_MANAGED_SHELL 1
 end
