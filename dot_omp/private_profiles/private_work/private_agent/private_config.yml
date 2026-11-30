@@ -1,5 +1,3 @@
-# omp agent config (work profile) — reconciled with live 2026-11-20.
-# GitHub Copilot primary, OpenRouter as the cross-provider fallback tier.
 modelRoles:
   default: github-copilot/claude-opus-5.5
   task: github-copilot/claude-sonnet-5.5

@@ -1,5 +1,3 @@
-# omp agent config (personal profile) — reconciled with live 2026-09-22.
-# Model ids verified against `omp models <provider>`; role/key names against `omp config list`.
 modelRoles:
   default: anthropic/claude-opus-5-5
   task: anthropic/claude-sonnet-5-5
@@ -51,7 +49,8 @@ retry:
       - openrouter/~typesafe/jev-latest
       - "@smol"
 codexResets:
-  autoRedeem: "yes"
+  autoRedeem5h: "yes"
+  autoRedeemWeekly: "yes"
 memory:
   backend: mnemopi
 mnemopi:
@@ -109,4 +108,6 @@ composer:
   shape: claude
 dev:
   autoqaConsent: granted
-setupVersion: 2
+setupVersion: 3
+update:
+  auto: true
