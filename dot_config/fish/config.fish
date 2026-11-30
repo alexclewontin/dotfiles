@@ -27,8 +27,12 @@ if test -d /opt/homebrew/opt/rustup/bin
     set -gx PATH /opt/homebrew/opt/rustup/bin "$HOME/.cargo/bin" $PATH
 end
 
+# GPG: TUI pinentry for remote sessions: plain SSH, or a Tern pane opened from
+# another host (daemon-spawned, so no SSH_CONNECTION; TERN_IDENTITY has a
+# non-"local" hop method).
 set -gx GPG_TTY (tty)
 if set -q SSH_CONNECTION
+    or string replace -a '"method":"local"' '' -- "$TERN_IDENTITY" | string match -q '*"method":*'
     set -gx PINENTRY_USER_DATA USE_CURSES=1
 end
 command -sq gpg-connect-agent; and gpg-connect-agent updatestartuptty /bye >/dev/null 2>/dev/null
