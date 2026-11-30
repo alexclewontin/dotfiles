@@ -1,0 +1,8 @@
+.config/fish/functions/bass.fish:
+    type: "file"
+    url: "https://raw.githubusercontent.com/edc/bass/master/functions/bass.fish"
+    refreshPeriod: "168h"
+.config/fish/functions/__bass.py:
+    type: "file"
+    url: "https://raw.githubusercontent.com/edc/bass/master/functions/__bass.py"
+    refreshPeriod: "168h"
