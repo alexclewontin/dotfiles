@@ -1,4 +1,4 @@
-# omp agent config (work profile) — reconciled with live 2026-09-22.
+# omp agent config (work profile) — reconciled with live 2026-11-20.
 # GitHub Copilot primary, OpenRouter as the cross-provider fallback tier.
 modelRoles:
   default: github-copilot/claude-opus-5.5
@@ -8,9 +8,9 @@ modelRoles:
   smol: github-copilot/claude-haiku-4.5
   vision: github-copilot/gemini-3.8-flash
   advisor: github-copilot/gpt-6-sol
-  commit: github-copilot/gpt-5-mini
-  memory: github-copilot/gpt-5-mini
-  tiny: github-copilot/gpt-5-mini
+  commit: github-copilot/claude-haiku-5.5
+  memory: github-copilot/claude-haiku-5.5
+  tiny: github-copilot/claude-haiku-5.5
   web: web/exa
   judge: openrouter/~typesafe/jev-latest
 retry:
@@ -20,7 +20,7 @@ retry:
       - github-copilot/gpt-6-sol
       - openrouter/moonshotai/kimi-k3
     task:
-      - github-copilot/gpt-5.6-terra
+      - github-copilot/gpt-6.1-terra
       - openrouter/moonshotai/kimi-k3
     plan:
       - github-copilot/gpt-6-sol:max
@@ -33,7 +33,7 @@ retry:
       - openrouter/z-ai/glm-5.3-flash
     vision:
       - github-copilot/claude-opus-5.5
-      - openrouter/qwen/qwen3.8-max-prime
+      - openrouter/qwen/qwen3.8-27b
     advisor:
       - github-copilot/claude-sonnet-5.5
       - openrouter/z-ai/glm-5.3
@@ -44,8 +44,8 @@ retry:
       - github-copilot/gpt-6-luna
       - openrouter/deepseek/deepseek-v4.1-flash
     tiny:
-      - github-copilot/gpt-5-mini
-      - openrouter/qwen/qwen3.8-flash
+      - github-copilot/gpt-5.6-luna
+      - openrouter/qwen/qwen3.6-35b-a3b
     web:
       - web/duckduckgo
       - web/searxng
@@ -104,4 +104,4 @@ composer:
   shape: claude
 dev:
   autoqaConsent: denied
-setupVersion: 2
+setupVersion: 3
