@@ -26,8 +26,10 @@ if [ -d "$HOME/.local/bin" ] ; then
     PATH="$HOME/.local/bin:$PATH"
 fi
 
-# Detect agent-managed shells (Claude Code, GitHub Copilot, etc.)
+# Detect agent-managed shells (Claude Code, OMP, GitHub Copilot, etc.)
 # CLAUDECODE is set by `claude` by default
+# OMPCODE is set by `omp` in every tool shell (omp also sets CLAUDECODE, but
+# don't rely on that compat shim)
 # GITHUB_COPILOT_VSCODE is a custom variable set in ~/.config/Code/User/settings.json
 #     "chat.tools.terminal.terminalProfile.linux": {
 #         "path": "zsh",
@@ -37,7 +39,7 @@ fi
 #     }
 # with an equivalent for osx
 # This will require extension for other agent harnesses
-if [ -n "$CLAUDECODE" ] || [ -n "$GITHUB_COPILOT_VSCODE" ]; then
+if [ -n "$CLAUDECODE" ] || [ -n "$OMPCODE" ] || [ -n "$GITHUB_COPILOT_VSCODE" ]; then
     export AGENT_MANAGED_SHELL=1
 fi
 
