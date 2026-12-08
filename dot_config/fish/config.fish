@@ -22,6 +22,7 @@ test -d "$HOME/bin"; and set -gx PATH "$HOME/bin" $PATH
 test -d "$HOME/.local/bin"; and set -gx PATH "$HOME/.local/bin" $PATH
 test -n "$PYENV_ROOT"; and test -d "$PYENV_ROOT/bin"; and set -gx PATH "$PYENV_ROOT/bin" $PATH
 test -n "$GOPATH"; and test -d "$GOPATH/bin"; and set -gx PATH "$GOPATH/bin" $PATH
+test -d "$HOME/.elan/bin"; and set -gx PATH "$HOME/.elan/bin" $PATH
 test -d /opt/homebrew/bin; and set -gx PATH /opt/homebrew/bin $PATH
 if test -d /opt/homebrew/opt/rustup/bin
     set -gx PATH /opt/homebrew/opt/rustup/bin "$HOME/.cargo/bin" $PATH

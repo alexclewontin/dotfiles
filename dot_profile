@@ -59,4 +59,5 @@ export EZA_CONFIG_DIR="$HOME/.config/eza"
 # and redirect macOS's bat to it so one ~/.config/batcat serves both
 export BAT_CONFIG_DIR="$HOME/.config/batcat"
 export GOPATH="$HOME/.go"
+[[ -d $HOME/.elan/bin ]] && export PATH="$HOME/.elan/bin:$PATH"
 [[ -f $HOME/.profile-local ]] && source $HOME/.profile-local
