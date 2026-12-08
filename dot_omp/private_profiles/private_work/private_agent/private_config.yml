@@ -16,13 +16,15 @@ retry:
   fallbackChains:
     default:
       - github-copilot/gpt-6-sol
-      - openrouter/moonshotai/kimi-k3
+      - openrouter/moonshotai/kimi-k3.1-pro
+      - openrouter/amazon/ergo-1.0
     task:
       - github-copilot/gpt-6.1-terra
-      - openrouter/moonshotai/kimi-k3
+      - openrouter/moonshotai/kimi-k3.1-pro
+      - openrouter/amazon/ergo-1.0
     plan:
       - github-copilot/gpt-6-sol:max
-      - openrouter/z-ai/glm-5.3
+      - openrouter/z-ai/glm-5.4
     slow:
       - github-copilot/claude-opus-5.5:max
       - openrouter/deepseek/deepseek-v4-pro
@@ -34,7 +36,8 @@ retry:
       - openrouter/qwen/qwen3.8-27b
     advisor:
       - github-copilot/claude-sonnet-5.5
-      - openrouter/z-ai/glm-5.3
+      - openrouter/z-ai/glm-5.4
+      - openrouter/amazon/ergo-1.0
     commit:
       - github-copilot/gpt-6-luna
       - openrouter/deepseek/deepseek-v4.1-flash

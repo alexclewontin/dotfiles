@@ -15,13 +15,15 @@ retry:
   fallbackChains:
     default:
       - openai-codex/gpt-6-sol
-      - openrouter/moonshotai/kimi-k3
+      - openrouter/moonshotai/kimi-k3.1-pro
+      - openrouter/amazon/ergo-1.0
     task:
-      - openai-codex/gpt-5.6-terra
-      - openrouter/moonshotai/kimi-k3
+      - openai-codex/gpt-6.1-terra
+      - openrouter/moonshotai/kimi-k3.1-pro
+      - openrouter/amazon/ergo-1.0
     plan:
       - openai-codex/gpt-6-sol:max
-      - openrouter/z-ai/glm-5.3
+      - openrouter/z-ai/glm-5.4
     slow:
       - anthropic/claude-opus-5-5:max
       - openrouter/deepseek/deepseek-v4-pro
@@ -31,10 +33,11 @@ retry:
     vision:
       - anthropic/claude-opus-5-5
       - openai-codex/gpt-6-sol
-      - openrouter/qwen/qwen3.8-max-prime
+      - openrouter/qwen/qwen3.8-27b
     advisor:
       - anthropic/claude-sonnet-5-5
-      - openrouter/z-ai/glm-5.3
+      - openrouter/z-ai/glm-5.4
+      - openrouter/amazon/ergo-1.0
     commit:
       - openai-codex/gpt-6-luna
       - openrouter/deepseek/deepseek-v4.1-flash
@@ -48,6 +51,7 @@ retry:
       - typesafe/jev-preview
       - openrouter/~typesafe/jev-latest
       - "@smol"
+  waitForUsageReset: true
 codexResets:
   autoRedeem5h: "yes"
   autoRedeemWeekly: "yes"
@@ -111,3 +115,6 @@ dev:
 setupVersion: 3
 update:
   auto: true
+providers:
+  anthropic:
+    serverSideFallback: true
