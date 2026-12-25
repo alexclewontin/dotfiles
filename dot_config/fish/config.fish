@@ -27,6 +27,7 @@ test -d /opt/homebrew/bin; and set -gx PATH /opt/homebrew/bin $PATH
 if test -d /opt/homebrew/opt/rustup/bin
     set -gx PATH /opt/homebrew/opt/rustup/bin "$HOME/.cargo/bin" $PATH
 end
+status is-interactive; and set -gx SHELL (command -s fish)
 
 # GPG: TUI pinentry for remote sessions: plain SSH, or a Tern pane opened from
 # another host (daemon-spawned, so no SSH_CONNECTION; TERN_IDENTITY has a
